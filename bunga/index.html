@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Ila 🌹</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="background-effects"></div>
+    <div class="container">
+        <!-- Scene 1: Flower Animation -->
+        <div id="scene-flower" class="scene active">
+            <div class="flower-wrapper">
+                <div class="rose">
+                    <div class="flower-petal p1"></div>
+                    <div class="flower-petal p2"></div>
+                    <div class="flower-petal p3"></div>
+                    <div class="flower-petal p4"></div>
+                    <div class="flower-petal p5"></div>
+                    <div class="flower-petal p6"></div>
+                    <div class="flower-petal center"></div>
+                </div>
+            </div>
+            <p class="tap-hint">(Klik bunganya...)</p>
+        </div>
+
+        <!-- Scene 2: The Question -->
+        <div id="scene-proposal" class="scene">
+            <h1 class="question-text">Halo Ila... <br>mau jadi pacar aa ga?</h1>
+            <div class="buttons">
+                <button id="btn-yes" class="btn btn-primary">Boleh</button>
+                <button id="btn-no" class="btn btn-secondary">Enggak mau</button>
+            </div>
+        </div>
+
+        <!-- Scene 3: Rejection/Prank Result -->
+        <div id="scene-result" class="scene">
+            <h1 id="result-text" class="result-text"></h1>
+            <button class="btn btn-reset" onclick="location.reload()">Ulangi</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

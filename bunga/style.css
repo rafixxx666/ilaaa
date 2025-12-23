@@ -1,0 +1,376 @@
+:root {
+    --primary-color: #ff0a54;
+    --secondary-color: #ff477e;
+    --accent-color: #ff85a1;
+    --bg-dark: #230b15;
+    --bg-gradient: radial-gradient(circle at center, #4a0e23 0%, #230b15 100%);
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --text-light: #ffffff;
+    --font-main: 'Outfit', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-gradient);
+    font-family: var(--font-main);
+    color: var(--text-light);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#background-effects {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -50px;
+    width: 30px;
+    /* Base size, will vary in JS */
+    height: auto;
+    opacity: 0.8;
+    animation: fall linear forwards;
+    filter: drop-shadow(0 0 5px rgba(255, 10, 84, 0.3));
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg) translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg) translateX(50px);
+        /* Drift right */
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    /* Above background */
+}
+
+.scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.scene.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Scene 1: CSS Rose */
+.flower-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.rose {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    animation: bloom 2s ease-out forwards, float 3s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.flower-petal {
+    position: absolute;
+    background: linear-gradient(to bottom, #ff0a54, #ff5c8a);
+    box-shadow: 0 0 10px rgba(255, 10, 84, 0.4);
+    border-radius: 50% 50% 0 50%;
+    transform-origin: center bottom;
+    opacity: 0.9;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.center {
+    width: 40px;
+    height: 60px;
+    background: linear-gradient(to bottom, #720026, #a4161a);
+    left: 30px;
+    bottom: 20px;
+    border-radius: 50% 50% 40% 40%;
+    z-index: 10;
+    transform: rotate(45deg);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.p1 {
+    width: 50px;
+    height: 70px;
+    left: 25px;
+    bottom: 20px;
+    transform: rotate(20deg) translateX(-10px);
+    z-index: 5;
+    background: #ff0a54;
+}
+
+.p2 {
+    width: 50px;
+    height: 70px;
+    left: 25px;
+    bottom: 20px;
+    transform: rotate(-20deg) translateX(10px);
+    z-index: 5;
+    background: #ff477e;
+}
+
+.p3 {
+    width: 60px;
+    height: 80px;
+    left: 20px;
+    bottom: 15px;
+    transform: rotate(45deg) translateX(-15px);
+    z-index: 3;
+    background: #ff5c8a;
+}
+
+.p4 {
+    width: 60px;
+    height: 80px;
+    left: 20px;
+    bottom: 15px;
+    transform: rotate(-45deg) translateX(15px);
+    z-index: 3;
+    background: #ff7096;
+}
+
+.p5 {
+    width: 70px;
+    height: 90px;
+    left: 15px;
+    bottom: 10px;
+    transform: rotate(70deg) translateX(-20px);
+    z-index: 1;
+    background: #ff85a1;
+}
+
+.p6 {
+    width: 70px;
+    height: 90px;
+    left: 15px;
+    bottom: 10px;
+    transform: rotate(-70deg) translateX(20px);
+    z-index: 1;
+    background: #ff99ac;
+}
+
+.tap-hint {
+    position: absolute;
+    bottom: -60px;
+    margin-top: 20px;
+    font-weight: 300;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    animation: pulse 2s infinite;
+}
+
+@keyframes bloom {
+    0% {
+        transform: scale(0) rotate(-90deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.5) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1.5);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.5);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* Falling Petals (CSS Shapes) */
+.petal {
+    position: absolute;
+    top: -50px;
+    background: linear-gradient(135deg, #ff0a54, #ff5c8a);
+    border-radius: 5px 50% 50% 50%;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+    opacity: 0.8;
+    animation: fall linear forwards;
+    /* remove image filter as it's CSS now */
+    filter: none;
+}
+
+.question-text,
+.result-text {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    line-height: 1.2;
+    text-shadow: 0 0 20px rgba(255, 10, 84, 0.6);
+    /* Romantic glow */
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    /* ensure buttons container doesn't collapse fully when absolute positioning */
+    min-height: 60px;
+    min-width: 300px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy effect */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff0a54, #ff477e);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 20px rgba(255, 10, 84, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-reset {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+}
+
+/* For the jumping button */
+.btn-absolute {
+    position: fixed;
+    /* Use fixed to jump around the whole viewport */
+    z-index: 100;
+    transition: top 0.3s ease, left 0.3s ease;
+    /* Smooth movement */
+}
+
+/* Scene 3: Result */
+.result-text {
+    font-size: 2rem;
+
+    /* Mobile Responsiveness */
+    @media (max-width: 600px) {
+
+        .question-text,
+        .result-text {
+            font-size: 1.8rem;
+            /* Smaller font */
+            padding: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .buttons {
+            flex-direction: column;
+            /* Stack buttons on very small screens if needed, or just shrink gap */
+            gap: 15px;
+            min-width: auto;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .btn {
+            width: 100%;
+            /* Full width buttons for easier tapping */
+            padding: 12px 20px;
+            font-size: 1rem;
+        }
+
+        .flower-wrapper {
+            width: 150px;
+            height: 150px;
+        }
+
+        .rose {
+            transform: scale(0.8);
+        }
+
+        /* Adjust petals to match scale if needed, but transform scale on rose handles it */
+    }
